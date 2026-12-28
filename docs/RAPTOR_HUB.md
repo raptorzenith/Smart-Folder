@@ -6,7 +6,7 @@ Smart Folder est une application de bureau de la catégorie utilities. Son ident
 
 Le profil de découverte provisoire 1.0 lit id, name, type, category, description.fr, description.en et version dans raptor.json. Référence locale du 28 décembre 2026, Raptor-Catalog/scripts/discovery.mjs, empreinte SHA-256 0898E696A5DCF55B94036BE2ABFD63A7A3C91935FE89556C8CAE5DD2B2BBCF33. La comparaison de la fiche du Hub se fait en lecture seule.
 
-Pour les paquets, [schéma catalogue v1](../tools/catalog-v1.schema.json) issu de Raptor-Catalog, révision Git a573248161f966d4d50bf67f492ba3df9ad519b6. Le build vérifie son empreinte et valide une enveloppe contenant la fiche générée catalog-entry.json. Elle désigne le fichier EXE portable, type portable, plateforme win-x64, canal Stable par défaut. Son URL est prévisionnelle avant publication. Le mainteneur du catalogue doit vérifier le dépôt, le tag, la taille et la provenance du binaire avant signature. Le Hub local limite actuellement les URL GitHub à Onde. L’intégration de Smart Folder nécessite une autorisation spécifique de cette source côté Hub et catalogue.
+Pour les paquets, [schéma catalogue v1](../tools/catalog-v1.schema.json) issu de Raptor-Catalog, révision Git a573248161f966d4d50bf67f492ba3df9ad519b6. Le build vérifie son empreinte et valide une enveloppe contenant la fiche générée catalog-entry.json. Elle désigne le fichier EXE portable, type portable, plateforme win-x64, canal Stable par défaut. Son URL est prévisionnelle avant publication. Le mainteneur du catalogue doit vérifier le dépôt, le tag, la taille et la provenance du binaire avant signature.
 
 ## Installation et utilisation
 
@@ -52,4 +52,10 @@ Sous %LOCALAPPDATA%\Raptor\smart-folder, config\preferences.json contient les r�
 
 Depuis Windows x64 avec PowerShell 7.5 ou supérieur et le compilateur C# du Framework, modifier version dans raptor.json, ajouter la section correspondante dans CHANGELOG.md puis exécuter pwsh -File tools/build.ps1 -Sync. Le script synchronise les noms, le tag attendu et le canal. Contrôler les changements avant le commit. Le workflow valide main et les demandes de fusion. Un tag vMAJEUR.MINEUR.CORRECTIF éventuellement suivi de -beta.N, -alpha.N ou -nightly.N déclenche la publication vérifiée. Le catalogue peut lire raptor.json et catalog-entry.json dans les ressources de la release.
 
-Vérifier SHA256SUMS.txt avec Get-FileHash avant exécution. Le manifeste, la fiche catalogue, les notes et les trois paquets sont couverts. Une somme de contrôle ne certifie pas l’auteur. Aucun certificat Authenticode n’est fourni. Vérifier la provenance sur GitHub et attendre la validation du catalogue signé pour la distribution par le Hub.
+Vérifier SHA256SUMS.txt avec Get-FileHash avant exécution. Le manifeste, la fiche catalogue, les notes et les trois paquets sont couverts. Une somme de contrôle ne certifie pas l’auteur. Aucun certificat Authenticode n’est fourni. Vérifier la provenance sur GitHub.
+
+## Gestion depuis le Hub
+
+Dans [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), choisir le canal **Stable** dans Paramètres, puis **Catalogue → Installer**. Activer les mises à jour automatiques dans Paramètres si souhaité. Fermer le logiciel avant de le mettre à jour. **Bibliothèque → Désinstaller** conserve les données personnelles.
+
+Le catalogue signé de révision 2 autorise l’exécutable portable. Le Hub ne prend pas le contrôle des copies installées séparément.

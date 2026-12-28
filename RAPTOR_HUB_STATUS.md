@@ -13,3 +13,7 @@ Compatibilité partielle. La fiche smart-folder correspond à la découverte 1.0
 ## Vérification du 28 décembre 2026
 
 Manifeste conforme au [schéma 1.0](https://github.com/raptorzenith/Raptor-Catalog/blob/fa47584d04c9ca09965f6d0bf7e791e64b98ffaf/schemas/raptor.schema.json). Les tests du Hub couvrent la lecture du répertoire local et sa séparation des paquets signés. La conformité du manifeste ne valide pas les opérations d’installation et de mise à jour depuis le Hub.
+
+## Intégration vérifiée avec le Hub 0.4.0-alpha.1
+
+Canal Stable, catalogue signé de révision 2. Téléchargement public, contrôle SHA-256, installation en dossier isolé, lancement --version et désinstallation réussis. Mise à jour automatique vérifiée avec une ancienne version simulée et téléchargement réel. Une migration entre deux releases distinctes reste à tester. Ce résultat remplace les limites de découverte antérieures.

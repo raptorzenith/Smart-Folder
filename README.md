@@ -20,7 +20,10 @@ Test local sur fichiers temporaires : powershell.exe -NoProfile -STA -ExecutionP
 
 ## Raptor Hub
 
-Compatibilité partielle avec la découverte 1.0. Le tri reste autonome. Sous Windows x64, lancez smart-folder.exe dans le ZIP extrait, ou ouvrez le Setup pour choisir une installation par utilisateur. Windows PowerShell 5.1 et .NET Framework 4.8 sont nécessaires. Les paramètres et le dernier tri sont conservés dans %LOCALAPPDATA%\Raptor\smart-folder.
+Dans [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), choisir le canal **Stable** dans Paramètres, puis **Catalogue → Installer**. Activer les mises à jour automatiques dans Paramètres si souhaité. Fermer le logiciel avant de le mettre à jour. **Bibliothèque → Désinstaller** conserve les données personnelles.
+
+
+Le tri reste autonome. Sous Windows x64, lancez smart-folder.exe dans le ZIP extrait, ou ouvrez le Setup pour choisir une installation par utilisateur. Windows PowerShell 5.1 et .NET Framework 4.8 sont nécessaires. Les paramètres et le dernier tri sont conservés dans %LOCALAPPDATA%\Raptor\smart-folder.
 
 [Guide technique](docs/RAPTOR_HUB.md) · [English](README.en.md) · [Historique](CHANGELOG.md)
 

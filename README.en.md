@@ -6,6 +6,9 @@ Choose a folder and click **Analyser** to preview. The first matching rule wins.
 
 ## Raptor Hub
 
-Partial integration with discovery profile 1.0. The Hub cannot yet install this package. The app runs independently offline. Run --version, --raptor-info or --check-health to inspect the portable executable. Setup supports --install, --restore and --uninstall followed by an optional directory. Close the app first. Settings and undo history remain in %LOCALAPPDATA%\Raptor\smart-folder after removal.
+Select **Stable** under Settings in [Raptor Hub 0.4.0-alpha.1](https://github.com/raptorzenith/Raptor-Hub/releases/tag/v0.4.0-alpha.1), then **Catalog → Install**. Enable automatic updates in Settings if desired. Close the app before updating. **Library → Uninstall** keeps user data.
+
+
+The app runs independently offline. Run --version, --raptor-info or --check-health to inspect the portable executable. Setup supports --install, --restore and --uninstall followed by an optional directory. Close the app first. Settings and undo history remain in %LOCALAPPDATA%\Raptor\smart-folder after removal.
 
 [Integration guide in French](docs/RAPTOR_HUB.md) · [Français](README.md) · [Changes](CHANGELOG.md)
