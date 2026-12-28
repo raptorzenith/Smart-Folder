@@ -6,6 +6,8 @@ Valider raptor.json contre le [schéma RAPTOR 1.0 vérifié](https://github.com/
 
 ## Publication automatique obligatoire sur GitHub
 
+Tous les futurs projets doivent être publiés dans un dépôt GitHub **public** sous le compte `raptorzenith`. Choisir la visibilité `public` dès la création. Avant toute mise en ligne, contrôler les fichiers, l’historique et les artefacts pour éviter d’exposer des secrets ou des données privées. Vérifier ensuite que le dépôt est accessible sans authentification. Signaler tout blocage empêchant la publication publique.
+
 Dès la première version fonctionnelle validée, puis à chaque tâche de développement, de correction ou de documentation terminée et validée, publier les changements du projet sans attendre une demande supplémentaire, sauf instruction contraire de l’utilisateur.
 
 1. Vérifier le dépôt cible sous raptorzenith. Si aucun dépôt correspondant n’existe, initialiser Git dans ce seul sous-dossier si nécessaire et créer le dépôt GitHub indépendant après vérification de son nom. Ne jamais publier le dossier parent.
