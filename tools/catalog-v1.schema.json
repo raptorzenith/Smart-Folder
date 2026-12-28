@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "revision",
+    "apps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "author",
+          "category",
+          "fr",
+          "en",
+          "type",
+          "platform",
+          "version",
+          "channel",
+          "page",
+          "url",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^[a-z][a-z0-9-]{0,39}$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "fr": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "type": {
+            "const": "portable"
+          },
+          "platform": {
+            "const": "win-x64"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "channel": {
+            "enum": [
+              "Stable",
+              "Beta",
+              "Alpha",
+              "Nightly"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483648
+          },
+          "sha256": {
+            "pattern": "^[0-9A-F]{64}$",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion":"1.0", "id":"smart-folder", "name":"Smart Folder", "version":"1.0.0",
+  "author":"RaptorZenith", "publisher":"RAPTOR", "type":"desktop", "category":"utilities",
+  "status":"stable", "channel":"stable",
+  "description":{
+    "fr":"Tri par nom, extension et date avec aperçu et annulation du dernier tri.",
+    "en":"Sort files by name, extension and date with preview and undo for the last batch."
+  },
+  "repository":"raptorzenith/Smart-Folder", "website":"https://www.raptordev.eu",
+  "license":"MIT", "platforms":["windows-x64"], "languages":["fr"],
+  "assets":{"icon":"assets/raptor/icon.png","banner":"assets/raptor/banner.png","cover":"assets/raptor/cover.png","screenshots":["assets/raptor/screenshots/tri.png"]},
+  "distribution":{
+    "provider":"github-releases","releaseTag":"v1.0.0",
+    "packages":[
+      {"platform":"windows-x64","format":"exe","filename":"SmartFolder-Portable-x64-v1.0.0.exe","executable":"smart-folder.exe"},
+      {"platform":"windows-x64","format":"zip","filename":"SmartFolder-Portable-x64-v1.0.0.zip","executable":"smart-folder.exe"},
+      {"platform":"windows-x64","format":"exe","filename":"SmartFolder-Setup-x64-v1.0.0.exe","executable":"smart-folder.exe"}
+    ]
+  },
+  "capabilities":{
+    "portable":true,"installable":true,"launchable":true,"updatable":true,
+    "uninstallable":true,"repairable":true,"requiresAdmin":false,"offline":true
+  },
+  "dependencies":["Windows PowerShell 5.1",".NET Framework 4.8"],
+  "links":{"documentation":"docs/RAPTOR_HUB.md","issues":"https://github.com/raptorzenith/Smart-Folder/issues","changelog":"CHANGELOG.md"}
+}

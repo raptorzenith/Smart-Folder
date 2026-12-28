@@ -17,3 +17,11 @@ Seuls les fichiers directement dans le dossier choisi sont traités. Les fichier
 
 Test local sur fichiers temporaires : powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\SmartFolder.ps1 -Test
 
+
+## Raptor Hub
+
+Compatibilité partielle avec la découverte 1.0. Le tri reste autonome. Sous Windows x64, lancez smart-folder.exe dans le ZIP extrait, ou ouvrez le Setup pour choisir une installation par utilisateur. Windows PowerShell 5.1 et .NET Framework 4.8 sont nécessaires. Les paramètres et le dernier tri sont conservés dans %LOCALAPPDATA%\Raptor\smart-folder.
+
+[Guide technique](docs/RAPTOR_HUB.md) · [English](README.en.md) · [Historique](CHANGELOG.md)
+
+![Aperçu de tri sur trois fichiers de test](assets/raptor/screenshots/tri.png)

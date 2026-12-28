@@ -1,2 +1,9 @@
 preferences.json
 dernier-tri.json*
+dist/
+.env*
+*.pfx
+*.key
+*.pem
+*.tmp
+*.bak

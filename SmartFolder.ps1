@@ -1,8 +1,50 @@
-﻿param([switch]$Test)
+﻿param([switch]$Test,[switch]$Capture,[string]$Command,[string]$ProgramDir=$PSScriptRoot)
 $ErrorActionPreference='Stop'
+$manifest=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'raptor.json')
+$appInfo=$manifest | ConvertFrom-Json
+if($appInfo.id -ne 'smart-folder' -or !$appInfo.version){throw 'Manifeste incorrect'}
+$ProgramDir=[IO.Path]::GetFullPath($ProgramDir)
+$dataRoot=Join-Path $env:LOCALAPPDATA 'Raptor\smart-folder'
+$config=Join-Path $dataRoot 'config\preferences.json'
+$history=Join-Path $dataRoot 'data\dernier-tri.json'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+if(!$Command -and $args.Count){$Command=$args[0]}
+switch($Command){
+ '--version' {$appInfo.version;exit 0}
+ '--raptor-info' {[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$manifest;exit 0}
+ '--help' {'--version --raptor-info --check-health --open-data-folder --help';exit 0}
+ '--check-health' {
+  if($PSVersionTable.PSVersion -lt [version]'5.1'){exit 1}
+  if(Test-Path -LiteralPath $config){
+   try{
+    $settings=Get-Content -Raw -Encoding UTF8 -LiteralPath $config | ConvertFrom-Json
+    if(!$settings.Rules.Count){exit 1}
+    foreach($r in $settings.Rules){if(!$r.Folder -or $r.Days -notmatch '^\d{1,6}$'){exit 1}}
+   }catch{exit 1}
+  }
+  'OK';exit 0
+ }
+ '--open-data-folder' {}
+ '' {}
+ default {exit 2}
+}
+if(!$Test){
+ foreach($dir in 'config','data','backups'){[void][IO.Directory]::CreateDirectory((Join-Path $dataRoot $dir))}
+ $marker=Join-Path $dataRoot 'migration-v1.done'
+ if(!(Test-Path -LiteralPath $marker)){
+  foreach($dest in $config,$history){
+   $legacy=Join-Path $ProgramDir ([IO.Path]::GetFileName($dest))
+   if((Test-Path -LiteralPath $legacy -PathType Leaf) -and !(Test-Path -LiteralPath $dest)){
+    $null=Get-Content -LiteralPath $legacy -Raw -Encoding UTF8 | ConvertFrom-Json
+    [IO.File]::Copy($legacy,$dest)
+   }
+  }
+  [IO.File]::WriteAllText($marker,'1')
+ }
+ if($Command -eq '--open-data-folder'){Invoke-Item -LiteralPath $dataRoot;exit 0}
+}
 [Windows.Forms.Application]::EnableVisualStyles()
-$config=Join-Path $PSScriptRoot 'preferences.json'
+
 function Check-Name($name){
  if($name -notmatch '^[\p{L}\p{N}_-][\p{L}\p{N}_ -]{0,99}$' -or $name -match '^(CON|PRN|AUX|NUL|COM\d|LPT\d)$'){throw "Dossier invalide : $name. Utilisez des lettres, chiffres, espaces, tirets ou {AAAA} et {MM}."}
 }
@@ -54,7 +96,7 @@ function Move-Planned($entry){
  [IO.File]::Move($entry.Source,$entry.Target)
 }
 $form=New-Object Windows.Forms.Form
-$form.Text='Smart Folder'
+$form.Text="Smart Folder $($appInfo.version)"
 $form.ClientSize='950,680'
 $form.StartPosition='CenterScreen'
 $form.FormBorderStyle='FixedSingle'
@@ -98,7 +140,7 @@ $null=Add-Control Label 'Exemple    pdf,docx    •    *facture*    •    7    
 $null=Add-Control Label '02    APERÇU ET RÉSULTATS' 28 403 222 28
 $undo=Add-Control Button 'Annuler le dernier tri' 252 390 214 38
 $undo.BackColor='#70518E'
-$history=Join-Path $PSScriptRoot 'dernier-tri.json'
+
 $undo.Enabled=Test-Path -LiteralPath $history
 $save=Add-Control Button 'Enregistrer' 478 390 136 38
 $preview=Add-Control Button 'Analyser' 626 390 136 38
@@ -157,7 +199,7 @@ $undo.Add_Click({try{Undo-Sort}catch{$status.Text=$_.Exception.Message}})
 function Run-Sort($mode){
  try{
   if(!$path.Text -or !(Test-Path -LiteralPath $path.Text -PathType Container)){throw 'Choisissez un dossier accessible.'}
-  if($path.Text -eq $PSScriptRoot){throw 'Choisissez un autre dossier que celui du logiciel.'}
+  if($path.Text -in $PSScriptRoot,$ProgramDir,$dataRoot,(Split-Path $config),(Join-Path $dataRoot 'data')){throw 'Choisissez un autre dossier que celui du logiciel.'}
   if($mode -eq 'auto'){$rules=$script:activeRules}else{$rules=@(Save-Settings)}
   $plan=@(Get-Plan $path.Text $rules -Auto:($mode -eq 'auto'))
   $list.Items.Clear()
@@ -200,6 +242,7 @@ $auto.Add_CheckedChanged({
 })
 if(!$Test -and (Test-Path -LiteralPath $config)){
  $prefs=Get-Content -LiteralPath $config -Raw | ConvertFrom-Json
+ if(!$prefs.Rules.Count){throw "Configuration vide. Consultez docs/RAPTOR_HUB.md."}
  $path.Text=$prefs.Root
  foreach($r in $prefs.Rules){$null=$grid.Rows.Add($r.Ext,$r.Pattern,[string]$r.Days,$r.Folder)}
 }else{
@@ -218,6 +261,18 @@ if($Test){
   $sample.LastWriteTime=(Get-Date).AddDays(-10)
   $null=New-Item -ItemType File "$temp\test.jpg","$temp\note.pdf","$temp\inconnu.xyz"
   Run-Sort 'preview'
+  if($Capture){
+   $path.Text='Tests'
+   $form.Show()
+   [Windows.Forms.Application]::DoEvents()
+
+   $surface=New-Object Drawing.Bitmap($form.Width,$form.Height)
+   $form.DrawToBitmap($surface,[Drawing.Rectangle]::new(0,0,$form.Width,$form.Height))
+   $surface.Save("$PSScriptRoot\assets\raptor\screenshots\tri.png",[Drawing.Imaging.ImageFormat]::Png)
+   $surface.Dispose()
+   $form.Hide()
+   $path.Text=$temp
+  }
   if($list.Items.Count -ne 3){throw $status.Text}
   $rules=@(Read-Rules)
   $plan=@(Get-Plan $temp $rules)
@@ -247,9 +302,14 @@ if($Test){
   if($undo.Enabled -or @(Get-Plan $temp $rules).Count -ne 3){throw 'auto undo'}
   'OK'
  }finally{Remove-Item -LiteralPath $temp -Recurse -Force}
-}else{[void]$form.ShowDialog()}
+}else{
+ $null=@(Read-Rules)
+ if($env:SMART_FOLDER_SMOKE -eq '1'){
+  $closer=New-Object Windows.Forms.Timer
+  $closer.Interval=5000
+  $closer.Add_Tick({$closer.Stop();$form.Close()})
+  $form.Add_Shown({$closer.Start()})
+ }
+ [void]$form.ShowDialog()
+}
 $form.Dispose()
-
-
-
-
