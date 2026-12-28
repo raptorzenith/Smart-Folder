@@ -51,9 +51,13 @@ try {
  if($LASTEXITCODE -or (& $installed --version) -ne $m.version){throw 'Restore'}
  & $setup --uninstall $dir
  if($LASTEXITCODE -or (Test-Path $installed) -or (Get-FileHash $config).Hash -ne $hash){throw 'Uninstall'}
+ $validConfig=[IO.File]::ReadAllBytes($config)
  'bad json' | Set-Content $config
  & $app --check-health
  if(!$LASTEXITCODE){throw 'Bad config accepted'}
+ [IO.File]::WriteAllBytes($config,$validConfig)
+ & $app --check-health
+ if($LASTEXITCODE){throw 'Health check failed after restoring valid preferences'}
 }finally{
  $env:LOCALAPPDATA=$old
  if((Resolve-Path $root).Path.StartsWith((Join-Path ([IO.Path]::GetTempPath()) 'smart-folder-'))){Remove-Item -LiteralPath $root -Recurse -Force}
