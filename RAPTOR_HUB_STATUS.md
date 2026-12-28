@@ -9,3 +9,7 @@ Compatibilité partielle. La fiche smart-folder correspond à la découverte 1.0
 - Vérifié hors Hub sous Windows x64 dans un profil temporaire — compilation, ZIP, coordonnées du manifeste, empreintes SHA-256, lecture de version, ouverture WinForms, migration des deux fichiers JSON historiques, tri et annulation, collision, refus de maintenance pendant le lancement, réinstallation de la même version, sauvegarde et restauration, désinstallation et conservation des préférences, rejet du JSON corrompu.
 - Hors périmètre — service, réseau permanent, base de données, installation système et traduction de l’interface.
 - À vérifier — mise à niveau entre deux versions publiées, signature Authenticode, exécution GitHub Actions et cycle réel depuis le Hub. Le Hub doit approuver la source GitHub Smart-Folder et le catalogue doit authentifier la fiche avant distribution. Ne pas importer automatiquement la fiche de développement.
+
+## Vérification du 28 décembre 2026
+
+Manifeste conforme au [schéma 1.0](https://github.com/raptorzenith/Raptor-Catalog/blob/fa47584d04c9ca09965f6d0bf7e791e64b98ffaf/schemas/raptor.schema.json). Les tests du Hub couvrent la lecture du répertoire local et sa séparation des paquets signés. La conformité du manifeste ne valide pas les opérations d’installation et de mise à jour depuis le Hub.
